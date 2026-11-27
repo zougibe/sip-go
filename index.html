@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sip &amp; Go UAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14246b; --navy-d:#0f1c58; --pink:#ff7fb6; --pink-l:#fbd3e6; --cream:#fdf8f3;
+  --lav:#eaeefc; --ink:#14246b; --muted:#3b4a7a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
+h1,h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+.promo{background:var(--pink-l);text-align:center;font-size:12px;font-weight:700;padding:9px 12px}
+
+header{background:var(--cream);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;text-decoration:none;color:var(--ink)}
+.logo{width:24px;height:24px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700}
+nav a{color:var(--ink);text-decoration:none}
+.bag{background:var(--navy);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;font-size:13px;cursor:pointer}
+
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:30px;padding-top:56px;padding-bottom:56px}
+.eyebrow{font-size:10px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}
+.hero h1{font-size:clamp(52px,8vw,84px);line-height:.95;margin:14px 0 18px;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--pink)}
+.hero p{max-width:340px;font-size:14px;color:#dfe5ff;margin-bottom:24px}
+.btn{display:inline-block;background:var(--pink);color:var(--navy);font-weight:800;font-size:13px;padding:13px 22px;border-radius:999px;text-decoration:none}
+.badge{width:100%;max-width:380px;justify-self:center;filter:drop-shadow(0 12px 24px rgba(0,0,0,.25))}
+
+section{padding:64px 0}
+.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+h2{font-size:clamp(32px,5vw,40px);color:var(--navy)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid #d9deef;background:#fff;color:var(--navy);border-radius:999px;padding:8px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid #ecebf3;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{height:200px;display:grid;place-items:center}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.ml{font-size:10px;font-weight:800;letter-spacing:.04em}
+.card h3{font-size:15px;font-weight:800}
+.card p{font-size:12px;color:var(--muted);flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-size:12px;font-weight:800}
+.add{background:var(--lav);border:1px solid #d5dcf5;color:var(--navy);border-radius:999px;padding:6px 12px;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.add:active{transform:scale(.95)}
+
+.info{background:var(--lav)}
+.info .grid{margin-top:26px}
+.info .card{padding:18px;border-radius:16px;border-color:#e3e7f8}
+.info h3{font-size:15px;margin-bottom:8px}
+.info p{font-size:12.5px;color:var(--muted)}
+
+footer{background:var(--navy);color:#fff;font-size:12px;font-weight:700}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+footer span:last-child{font-weight:500;color:#dfe5ff}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;transition:.25s;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+
+.drawer-bg{position:fixed;inset:0;background:rgba(10,20,70,.45);opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.drawer-bg.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:#fff;z-index:21;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.drawer header{position:static;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid #ecebf3}
+.drawer h3{font-family:'DM Serif Display',serif;font-weight:400;font-size:26px}
+.x{background:none;border:0;font-size:26px;cursor:pointer;color:var(--navy)}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.empty{padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #f0eef5;font-size:13px}
+.item b{display:block;font-size:14px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #d5dcf5;background:var(--lav);color:var(--navy);font-weight:800;cursor:pointer}
+.sum{padding:16px 20px;border-top:1px solid #ecebf3;font-size:14px}
+.sum div{display:flex;justify-content:space-between;margin-bottom:8px}
+.sum .tot{font-size:18px;font-weight:800;margin-top:4px}
+.promo-in{display:flex;gap:8px;margin-bottom:12px}
+.promo-in input{flex:1;border:1px solid #d5dcf5;border-radius:999px;padding:9px 14px;font:inherit;font-size:13px}
+.promo-in button{border:0;background:var(--navy);color:#fff;border-radius:999px;padding:0 16px;font:inherit;font-weight:800;font-size:12px;cursor:pointer}
+.msg{font-size:12px;margin:-6px 0 10px;min-height:16px}
+.checkout{width:100%;border:0;background:var(--pink);color:var(--navy);font:inherit;font-weight:800;padding:14px;border-radius:999px;cursor:pointer;margin-top:6px}
+.qr-sec{background:var(--cream)}
+.qr-box{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:22px}
+#qr{background:#fff;padding:14px;border-radius:16px;border:1px solid #ecebf3;min-width:188px;min-height:188px}
+.qr-box input{width:min(360px,100%);border:1px solid #d5dcf5;border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;margin:8px 0}
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:40px}
+  .badge{max-width:300px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  nav a:not(.keep){display:none}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="promo">Demo offer · AED 5 off your first bottle with SIP5</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="logo"><svg width="10" height="16" viewBox="0 0 10 16"><rect x="3" y="0" width="4" height="3" rx="1" fill="#ff7fb6"/><rect x="2" y="4" width="6" height="12" rx="2" fill="#fff"/></svg></span>
+      Sip &amp; Go UAE
+    </a>
+    <nav>
+      <a href="#bottles" class="keep">Bottles</a>
+      <a href="#info" class="keep">Shop info</a>
+      <button class="bag" id="bag">Bag 0</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding:0">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Reusable water bottles</div>
+        <h1>Sip in<br><em>style.</em></h1>
+        <p>Find your bottle for school, sports and everyday adventures. Choose a colour you love or make it yours with a name label.</p>
+        <a class="btn" href="#bottles">Shop bottles ↓</a>
+      </div>
+      <svg class="badge" viewBox="0 0 400 400" aria-label="Sip water bottle badge">
+        <defs>
+          <path id="top-arc" d="M 62 200 A 138 138 0 0 1 338 200"/>
+          <path id="bot-arc" d="M 48 200 A 152 152 0 0 0 352 200"/>
+        </defs>
+        <circle cx="200" cy="200" r="196" fill="#fff"/>
+        <circle cx="200" cy="200" r="182" fill="#14246b"/>
+        <circle cx="200" cy="200" r="170" fill="none" stroke="#ff7fb6" stroke-width="5"/>
+        <text font-family="DM Serif Display, serif" font-size="58" fill="#fff" letter-spacing="6" text-anchor="middle"><textPath href="#top-arc" startOffset="50%">SIP</textPath></text>
+        <text font-family="DM Serif Display, serif" font-size="40" fill="#fff" letter-spacing="3" text-anchor="middle"><textPath href="#bot-arc" startOffset="50%" dy="0">WATER BOTTLE</textPath></text>
+        <g>
+          <rect x="172" y="104" width="56" height="30" rx="14" fill="#ff7fb6"/>
+          <rect x="172" y="120" width="56" height="14" fill="#fb5fa0"/>
+          <rect x="168" y="130" width="64" height="150" rx="20" fill="#fbe7dc"/>
+          <circle cx="190" cy="196" r="3" fill="#14246b"/><circle cx="210" cy="196" r="3" fill="#14246b"/>
+          <path d="M192 206 Q200 214 208 206" stroke="#14246b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g fill="#fff"><path d="M120 180 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4z"/><path d="M262 222 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><circle cx="268" cy="150" r="3"/><circle cx="130" cy="240" r="3"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="bottles">
+    <div class="wrap">
+      <div class="head">
+        <h2>Find your bottle</h2>
+        <div class="chips" id="chips">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="school">School</button>
+          <button class="chip" data-f="sports">Sports</button>
+          <button class="chip" data-f="personalised">Personalised</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="wrap">
+      <h2>Shop info</h2>
+      <div class="grid">
+        <div class="card"><h3>UAE delivery</h3><p>Our proposed delivery time is 2–4 business days across the UAE.</p></div>
+        <div class="card"><h3>Returns</h3><p>Our proposed policy allows returns on unused bottles within 14 days. Personalised bottles can be returned if they arrive damaged.</p></div>
+        <div class="card"><h3>Payments</h3><p>This school demo collects no payment or personal details. In a real shop, a secure payment provider would handle card payments.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="qr-sec" id="qr-sec">
+    <div class="wrap">
+      <h2>Scan to shop</h2>
+      <div class="qr-box">
+        <div id="qr"></div>
+        <div>
+          <p style="font-size:13px;color:var(--muted);max-width:340px">Scan with an iPhone camera to open the shop in Safari. Paste your live website link below to update the code.</p>
+          <input id="qr-url" placeholder="https://sites.google.com/view/your-site">
+          <br><button class="chip on" id="qr-make">Update QR code</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>Sip &amp; Go UAE</span><span>School project · Demo storefront</span></div>
+</footer>
+
+<div class="drawer-bg" id="dbg"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <header><h3>Your bag</h3><button class="x" id="close" aria-label="Close">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="sum">
+    <div class="promo-in"><input id="code" placeholder="Promo code"><button id="apply">Apply</button></div>
+    <div class="msg" id="msg"></div>
+    <div><span>Subtotal</span><span id="sub">AED 0</span></div>
+    <div><span>Discount</span><span id="disc">– AED 0</span></div>
+    <div class="tot"><span>Total</span><span id="tot">AED 0</span></div>
+    <button class="checkout" id="checkout">Checkout (demo)</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const products=[
+  {n:'Mini Sip',ml:350,d:'A small bottle that fits in a lunch bag.',p:25,bg:'#fcd9ea',c:'#ee7fb0',cap:'#f26da6',cats:['school']},
+  {n:'School Sip',ml:500,d:'A flip straw for quick sips between classes.',p:35,bg:'#dbe4fb',c:'#7f9be8',cap:'#3f55b8',cats:['school']},
+  {n:'Sport Sip',ml:750,d:'A bigger bottle with a carry handle for practice.',p:45,bg:'#d9f2e6',c:'#6fd0a4',cap:'#27a06b',cats:['sports']},
+  {n:'Chill Sip',ml:600,d:'An insulated bottle that keeps drinks cold.',p:55,bg:'#fdf0cf',c:'#f3c14d',cap:'#d9962a',cats:['sports']},
+  {n:'My Name Sip',ml:500,d:'A reusable bottle with a personalised name label.',p:60,bg:'#e6dcfb',c:'#a58bec',cap:'#7a58d6',cats:['personalised'],label:true}
+];
+const bottle=p=>`<svg width="90" height="150" viewBox="0 0 90 150" style="transform:rotate(8deg);filter:drop-shadow(8px 10px 8px rgba(0,0,0,.15))">
+  <rect x="26" y="4" width="38" height="26" rx="9" fill="${p.cap}"/>
+  <rect x="12" y="24" width="66" height="120" rx="20" fill="${p.c}"/>
+  <rect x="26" y="68" width="38" height="${p.label?44:28}" rx="3" fill="#fff" opacity=".9"/>
+  ${p.label?`<text x="45" y="85" font-size="7" text-anchor="middle" fill="#14246b" font-weight="800" font-family="Plus Jakarta Sans">YOUR</text><text x="45" y="96" font-size="7" text-anchor="middle" fill="#14246b" font-weight="800" font-family="Plus Jakarta Sans">NAME</text>`
+  :`<text x="45" y="87" font-size="10" text-anchor="middle" fill="#14246b" font-weight="800" font-family="DM Serif Display">SIP</text>`}
+</svg>`;
+const grid=document.getElementById('grid');
+function render(f){
+  grid.innerHTML=products.filter(p=>f==='all'||p.cats.includes(f)).map(p=>`
+  <article class="card">
+    <div class="img" style="background:${p.bg}">${bottle(p)}</div>
+    <div class="body">
+      <span class="ml">${p.ml} mL</span>
+      <h3>${p.n}</h3>
+      <p>${p.d}</p>
+      <div class="row"><span class="price">AED ${p.p}</span><button class="add" data-n="${p.n}">+ Add</button></div>
+    </div>
+  </article>`).join('');
+}
+render('all');
+document.getElementById('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+  render(b.dataset.f);
+});
+const cart={}; let discount=false;
+const bag=document.getElementById('bag'), toast=document.getElementById('toast'); let t;
+const $=id=>document.getElementById(id);
+function renderCart(){
+  const lines=Object.entries(cart);
+  const n=lines.reduce((a,[,q])=>a+q,0);
+  bag.textContent='Bag '+n;
+  $('items').innerHTML=lines.length?lines.map(([name,q])=>{const p=products.find(x=>x.n===name);return `<div class="item"><div><b>${name}</b>AED ${p.p} each</div><div class="qty"><button data-a="-" data-n="${name}">−</button><span>${q}</span><button data-a="+" data-n="${name}">+</button></div></div>`}).join(''):'<div class="empty">Your bag is empty.<br>Add a bottle to get started.</div>';
+  const sub=lines.reduce((a,[name,q])=>a+q*products.find(x=>x.n===name).p,0);
+  const d=discount&&sub>0?Math.min(5,sub):0;
+  $('sub').textContent='AED '+sub; $('disc').textContent='– AED '+d; $('tot').textContent='AED '+(sub-d);
+}
+function openCart(o){$('drawer').classList.toggle('open',o);$('dbg').classList.toggle('open',o)}
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.add'); if(!b)return;
+  cart[b.dataset.n]=(cart[b.dataset.n]||0)+1; renderCart();
+  toast.textContent=b.dataset.n+' added to bag'; toast.classList.add('show');
+  clearTimeout(t); t=setTimeout(()=>toast.classList.remove('show'),1400);
+});
+$('items').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  const n=b.dataset.n; cart[n]+=b.dataset.a==='+'?1:-1; if(cart[n]<=0)delete cart[n]; renderCart();
+});
+bag.onclick=()=>openCart(true); $('close').onclick=$('dbg').onclick=()=>openCart(false);
+$('apply').onclick=()=>{
+  const ok=$('code').value.trim().toUpperCase()==='SIP5'; discount=ok;
+  $('msg').textContent=ok?'SIP5 applied: AED 5 off your first bottle.':'Code not recognised.';
+  $('msg').style.color=ok?'#1a8a55':'#c0392b'; renderCart();
+};
+$('checkout').onclick=()=>{$('msg').style.color='#14246b';$('msg').textContent='Demo only: no payment is taken.'};
+renderCart();
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>openCart(false)));
+
+function makeQR(u){
+  $('qr').innerHTML='';
+  try{new QRCode($('qr'),{text:u,width:160,height:160,colorDark:'#14246b',colorLight:'#ffffff'})}catch(e){$('qr').textContent='QR unavailable'}
+}
+let base='';try{base=window.top.location.href}catch(e){}
+if(!/^https?:/.test(base)||base.includes('about:'))base=location.href;
+$('qr-url').value=/^https?:/.test(base)?base:'';
+makeQR($('qr-url').value||'https://sites.google.com/');
+$('qr-make').onclick=()=>makeQR($('qr-url').value.trim()||'https://sites.google.com/');
+</script>
+</body>
+</html>
